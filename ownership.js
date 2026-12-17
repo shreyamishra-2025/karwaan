@@ -1,0 +1,1 @@
+export function ownsResource(getOwnerId) { return async (req, res, next) => { const ownerId = await getOwnerId(req); if (!ownerId || ownerId.toString() !== req.user.id) return res.status(403).json({ success: false, message: 'Resource ownership required', errors: [] }); next(); }; }
