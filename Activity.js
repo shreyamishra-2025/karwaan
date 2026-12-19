@@ -1,3 +1,0 @@
-import mongoose from 'mongoose';
-const schema = new mongoose.Schema({ organization: { type: mongoose.Schema.Types.ObjectId, ref: 'Organization', required: true }, title: { type: String, required: true }, description: { type: String, required: true }, location: { type: String, required: true }, startsAt: { type: Date, required: true }, endsAt: { type: Date, required: true }, capacity: { type: Number, required: true, min: 1 }, status: { type: String, enum: ['draft', 'published', 'closed', 'moderated'], default: 'draft' } }, { timestamps: true });
-export default mongoose.model('Activity', schema);
